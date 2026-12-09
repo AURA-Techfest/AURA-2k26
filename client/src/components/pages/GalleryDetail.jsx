@@ -124,7 +124,7 @@ const RAW_GALLERY_DATA = {
       prize: "₹20,000",
       accentClass: "border-amber-400/75 hover:border-amber-300 shadow-[0_15px_40px_rgba(251,191,36,0.2)]",
       badgeClass: "bg-amber-400 text-black",
-      imgPosition: "object-[50%_28%]",
+      imgPosition: "object-[50%_52%]",
     },
     {
       id: "2026-win-2",
@@ -348,33 +348,35 @@ const WinnerCard = ({ item, index, onOpenLightbox }) => {
             imageLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
           } group-hover:scale-105`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none" />
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none" />
+        {/* 3D Flash Card Light Sheen Beam on Hover */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none z-10" />
+        <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-10">
           <span
-            className={`px-3 py-1 rounded-full font-heading text-[11px] sm:text-xs font-black tracking-wider uppercase shadow-lg flex items-center gap-1.5 ${
+            className={`px-3.5 py-1.5 rounded-full font-heading text-xs sm:text-sm font-black tracking-wider uppercase shadow-lg flex items-center gap-1.5 ${
               item.badgeClass || "bg-white text-black"
             }`}
           >
             {item.badge === "Audience Favourite" ? (
-              <Award className="w-3.5 h-3.5 shrink-0" />
+              <Award className="w-4 h-4 shrink-0" />
             ) : (
-              <Trophy className="w-3.5 h-3.5 shrink-0" />
+              <Trophy className="w-4 h-4 shrink-0" />
             )}
             {item.badge}
           </span>
           {item.prize && (
-            <span className="px-2.5 py-1 rounded-full bg-black/75 border border-white/25 text-white font-mono text-xs font-bold backdrop-blur-sm">
+            <span className="px-3 py-1 rounded-full bg-black/75 border border-white/25 text-white font-mono text-xs sm:text-sm font-bold backdrop-blur-sm">
               {item.prize}
             </span>
           )}
         </div>
       </div>
 
-      <div className="px-4 py-3.5 bg-black/80 border-t border-white/10 flex items-center justify-between gap-2">
-        <h3 className="font-heading font-black text-sm sm:text-base text-white tracking-wider uppercase truncate">
+      <div className="px-5 py-4 bg-black/80 border-t border-white/10 flex items-center justify-between gap-3">
+        <h3 className="font-heading font-black text-base sm:text-xl text-white tracking-wider uppercase truncate">
           {item.title}
         </h3>
-        <span className="font-mono text-[11px] text-white/60 uppercase tracking-wider shrink-0 group-hover:text-white transition-colors">
+        <span className="font-mono text-xs text-white/70 uppercase tracking-wider shrink-0 group-hover:text-white transition-colors">
           View →
         </span>
       </div>
@@ -637,7 +639,7 @@ export default function GalleryDetail({ onRegisterClick }) {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
                   {winnerPhotos.map((item, index) => (
                     <WinnerCard
                       key={item.id}
