@@ -5,7 +5,7 @@ import heroBg from "../../assets/HERO_SECTION_BG.png";
 import websiteBg from "../../assets/WEBSITE_BG.png";
 import aliahLogo from "../../assets/ALIAH_LOGO_WHITE.png";
 import auraLogo from "../../assets/AURA_26_LOGO.png";
-import crewPlaceholder from "../../assets/crew_placeholder.png";
+import gallery2026Cover from "../../assets/grp.jpeg";
 import brochurePdf from "../../assets/One-Page Brochure Ver8.pdf";
 import guidelinesPdf from "../../assets/Visiting_PPT.pdf";
 
@@ -620,7 +620,7 @@ function HomeSections({ onRegisterClick }) {
                         ? "https://res.cloudinary.com/dpw89wko7/image/upload/f_auto,q_auto,w_600/v1789209443/AURA_24_-_01.JPG_ktxaqc.jpg"
                         : year === "2025"
                         ? "https://res.cloudinary.com/dpw89wko7/image/upload/f_auto,q_auto,w_600/v1789212127/AURA_25_-_01.jpg_u8du0p.jpg"
-                        : crewPlaceholder
+                        : gallery2026Cover
                     }
                     alt={`AURA ${year}`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
