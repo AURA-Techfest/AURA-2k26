@@ -2,9 +2,25 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
+import { Trophy, Award } from "lucide-react";
 
 import websiteBg from "../../assets/WEBSITE_BG.png";
 import auraLogo from "../../assets/AURA_26_LOGO.png";
+
+// AURA 2026 Gallery Assets
+import indroveImg from "../../assets/indrove.jpeg";
+import sastImg from "../../assets/sast.jpeg";
+import mindImg from "../../assets/mind.jpeg";
+import boltzImg from "../../assets/boltz.jpeg";
+import vcImg from "../../assets/vc.jpeg";
+import facultyImg from "../../assets/faculty.jpeg";
+import grpImg from "../../assets/grp.jpeg";
+import eventPhoto1 from "../../assets/WhatsApp Image 2026-12-09 at 1.25.31 AM.jpeg";
+import eventPhoto2 from "../../assets/WhatsApp Image 2026-12-09 at 1.25.32 AM.jpeg";
+import eventPhoto3 from "../../assets/WhatsApp Image 2026-12-09 at 1.25.33 AM.jpeg";
+import eventPhoto4 from "../../assets/WhatsApp Image 2026-12-09 at 1.25.34 AM.jpeg";
+import eventPhoto5 from "../../assets/WhatsAppww Image 2026-12-09 at 1.25.32 AM.jpeg";
+import tabauraImg from "../../assets/tabaura.jpeg";
 
 // Raw Cloudinary URLs with bento layout spans
 const RAW_GALLERY_DATA = {
@@ -97,7 +113,118 @@ const RAW_GALLERY_DATA = {
       span: "col-span-1 sm:col-span-2 lg:col-span-2 row-span-1",
     },
   ],
-  "2026": [],
+  "2026": [
+    // Winner Declaration (1st, 2nd, 3rd, Audience Favourite)
+    {
+      id: "2026-win-1",
+      src: indroveImg,
+      isWinner: true,
+      badge: "1st Position",
+      title: "Team Indrove",
+      prize: "₹20,000",
+      accentClass: "border-amber-400/75 hover:border-amber-300 shadow-[0_15px_40px_rgba(251,191,36,0.2)]",
+      badgeClass: "bg-amber-400 text-black",
+      imgPosition: "object-[50%_28%]",
+    },
+    {
+      id: "2026-win-2",
+      src: sastImg,
+      isWinner: true,
+      badge: "2nd Position",
+      title: "Sasthyam Indriya",
+      prize: "₹15,000",
+      accentClass: "border-slate-300/75 hover:border-white shadow-[0_15px_40px_rgba(226,232,240,0.16)]",
+      badgeClass: "bg-slate-200 text-slate-950",
+      imgPosition: "object-[50%_20%]",
+    },
+    {
+      id: "2026-win-3",
+      src: mindImg,
+      isWinner: true,
+      badge: "3rd Position",
+      title: "MindMates / MindZed",
+      prize: "₹10,000",
+      accentClass: "border-orange-400/75 hover:border-orange-300 shadow-[0_15px_40px_rgba(251,146,60,0.18)]",
+      badgeClass: "bg-orange-400 text-slate-950",
+      imgPosition: "object-[50%_22%]",
+    },
+    {
+      id: "2026-win-4",
+      src: boltzImg,
+      isWinner: true,
+      badge: "Audience Favourite",
+      title: "Team Boltz",
+      prize: "₹5,000",
+      accentClass: "border-cyan-400/75 hover:border-cyan-300 shadow-[0_15px_40px_rgba(34,211,238,0.2)]",
+      badgeClass: "bg-cyan-300 text-slate-950",
+      imgPosition: "object-[50%_22%]",
+    },
+    // Event Highlights — Priority: VC, Faculty, Group at the start
+    {
+      id: "2026-01",
+      src: vcImg,
+      alt: "Vice-Chancellor addressing AURA 2K26",
+      span: "col-span-1 sm:col-span-1 lg:col-span-1 lg:row-span-2",
+      imgPosition: "object-[50%_22%]",
+    },
+    {
+      id: "2026-02",
+      src: facultyImg,
+      alt: "AURA 2K26 Faculty & Organising Committee",
+      span: "col-span-1 sm:col-span-1 lg:col-span-2 lg:row-span-1",
+      imgPosition: "object-[50%_25%]",
+    },
+    {
+      id: "2026-03",
+      src: grpImg,
+      alt: "AURA 2K26 Organising Team & Participants Group Photo",
+      span: "col-span-1 sm:col-span-2 lg:col-span-2 lg:row-span-1",
+      imgPosition: "object-[50%_25%]",
+    },
+    // Remaining Event Photos
+    {
+      id: "2026-04",
+      src: eventPhoto2,
+      alt: "AURA 2K26 Dignitaries & Volunteers Group Photo",
+      span: "col-span-1 sm:col-span-2 lg:col-span-2 lg:row-span-1",
+      imgPosition: "object-[50%_30%]",
+    },
+    {
+      id: "2026-05",
+      src: eventPhoto1,
+      alt: "AURA 2K26 Faculty & Guest",
+      span: "col-span-1 sm:col-span-1 lg:col-span-1 lg:row-span-2",
+      imgPosition: "object-[50%_22%]",
+    },
+    {
+      id: "2026-06",
+      src: eventPhoto3,
+      alt: "AURA 2K26 Dignitaries & Audience",
+      span: "col-span-1 sm:col-span-1 lg:col-span-2 lg:row-span-1",
+      imgPosition: "object-[50%_35%]",
+    },
+    {
+      id: "2026-07",
+      src: eventPhoto4,
+      alt: "Organising Secretary addressing AURA 2K26",
+      span: "col-span-1 sm:col-span-1 lg:col-span-1 lg:row-span-1",
+      imgPosition: "object-[50%_20%]",
+    },
+    {
+      id: "2026-08",
+      src: eventPhoto5,
+      alt: "Team Boltz prototype demonstration",
+      span: "col-span-1 sm:col-span-1 lg:col-span-1 lg:row-span-1",
+      imgPosition: "object-[50%_30%]",
+    },
+    {
+      id: "2026-09",
+      src: tabauraImg,
+      alt: "AURA 2K26 Project Presentation Session",
+      span: "col-span-1 sm:col-span-2 lg:col-span-1 lg:row-span-1",
+      imgPosition: "object-[50%_28%]",
+    },
+  ],
 };
 
 const AVAILABLE_YEARS = ["2026", "2025", "2024"];
@@ -169,11 +296,11 @@ const FlashCardPhoto = ({ item, index, onOpenLightbox }) => {
       {/* Pure Optimized Photo */}
       <img
         src={item.optimizedSrc}
-        alt={`AURA Gallery Photo ${index + 1}`}
+        alt={item.alt || `AURA Gallery Photo ${index + 1}`}
         loading="lazy"
         decoding="async"
         onLoad={() => setImageLoaded(true)}
-        className={`w-full h-full object-cover object-center transition-all duration-500 will-change-transform ${
+        className={`w-full h-full object-cover ${item.imgPosition || "object-center"} transition-all duration-500 will-change-transform ${
           imageLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
         } group-hover:scale-106`}
       />
@@ -183,6 +310,74 @@ const FlashCardPhoto = ({ item, index, onOpenLightbox }) => {
 
       {/* Subtle Vignette on Hover */}
       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-200 pointer-events-none z-10" />
+    </motion.div>
+  );
+};
+
+/**
+ * Winner Declaration Card for AURA 2026 Podium & Audience Favourite
+ */
+const WinnerCard = ({ item, index, onOpenLightbox }) => {
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: false, margin: "-30px" }}
+      transition={{ duration: 0.45, delay: index * 0.08, ease: "easeOut" }}
+      whileHover={{ y: -5, scale: 1.02, transition: { duration: 0.2 } }}
+      onClick={() => onOpenLightbox(item)}
+      className={`group relative rounded-2xl overflow-hidden border-2 bg-black/70 transition-all duration-300 transform-gpu cursor-pointer flex flex-col ${
+        item.accentClass || "border-white/40 hover:border-white"
+      }`}
+    >
+      <div className="relative w-full aspect-[4/3] overflow-hidden bg-black/60">
+        {!imageLoaded && (
+          <div className="absolute inset-0 bg-white/5 animate-pulse z-0 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full border-2 border-white/20 border-t-white animate-spin" />
+          </div>
+        )}
+        <img
+          src={item.optimizedSrc}
+          alt={`${item.badge} - ${item.title}`}
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setImageLoaded(true)}
+          className={`w-full h-full object-cover ${item.imgPosition || "object-center"} transition-all duration-500 ${
+            imageLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
+          } group-hover:scale-105`}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none" />
+        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
+          <span
+            className={`px-3 py-1 rounded-full font-heading text-[11px] sm:text-xs font-black tracking-wider uppercase shadow-lg flex items-center gap-1.5 ${
+              item.badgeClass || "bg-white text-black"
+            }`}
+          >
+            {item.badge === "Audience Favourite" ? (
+              <Award className="w-3.5 h-3.5 shrink-0" />
+            ) : (
+              <Trophy className="w-3.5 h-3.5 shrink-0" />
+            )}
+            {item.badge}
+          </span>
+          {item.prize && (
+            <span className="px-2.5 py-1 rounded-full bg-black/75 border border-white/25 text-white font-mono text-xs font-bold backdrop-blur-sm">
+              {item.prize}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div className="px-4 py-3.5 bg-black/80 border-t border-white/10 flex items-center justify-between gap-2">
+        <h3 className="font-heading font-black text-sm sm:text-base text-white tracking-wider uppercase truncate">
+          {item.title}
+        </h3>
+        <span className="font-mono text-[11px] text-white/60 uppercase tracking-wider shrink-0 group-hover:text-white transition-colors">
+          View →
+        </span>
+      </div>
     </motion.div>
   );
 };
@@ -227,8 +422,10 @@ const LightboxModal = ({ item, onClose, onPrev, onNext }) => {
           ← BACK
         </button>
 
-        <span className="font-heading text-xs sm:text-sm font-black text-white/70 uppercase tracking-widest">
-          AURA PHOTO ARCHIVE
+        <span className="font-heading text-xs sm:text-sm font-black text-white/80 uppercase tracking-widest text-center px-2 truncate">
+          {item.badge && item.title
+            ? `${item.badge} • ${item.title}`
+            : item.alt || "AURA PHOTO ARCHIVE"}
         </span>
 
         <button
@@ -313,6 +510,8 @@ export default function GalleryDetail({ onRegisterClick }) {
   });
 
   const hasPhotos = photos.length > 0;
+  const winnerPhotos = photos.filter((p) => p.isWinner);
+  const galleryPhotos = photos.filter((p) => !p.isWinner);
 
   // Lightbox State
   const [activeLightboxIndex, setActiveLightboxIndex] = useState(null);
@@ -423,23 +622,63 @@ export default function GalleryDetail({ onRegisterClick }) {
             ))}
           </div>
         ) : hasPhotos ? (
-          /* 3D Flash Card Pure Photo Bento Grid with Fluid Clamp Sizing */
-          <div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-16"
-            style={{
-              gridAutoRows: "clamp(260px, 34vw, 340px)",
-              gap: "clamp(1rem, 2.5vw, 2rem)",
-            }}
-          >
-            {photos.map((item, index) => (
-              <FlashCardPhoto
-                key={item.id}
-                item={item}
-                index={index}
-                onOpenLightbox={handleOpenLightbox}
-              />
-            ))}
-          </div>
+          <>
+            {winnerPhotos.length > 0 && (
+              <section className="mb-14">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-3 border-b border-white/15">
+                  <div className="flex items-center gap-3">
+                    <Trophy className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 shrink-0" />
+                    <h2 className="font-heading font-black text-lg sm:text-2xl text-white tracking-widest uppercase">
+                      Winner Declaration
+                    </h2>
+                  </div>
+                  <span className="font-mono text-xs text-white/60 uppercase tracking-wider">
+                    1st • 2nd • 3rd • Audience Favourite
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                  {winnerPhotos.map((item, index) => (
+                    <WinnerCard
+                      key={item.id}
+                      item={item}
+                      index={index}
+                      onOpenLightbox={handleOpenLightbox}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {galleryPhotos.length > 0 && (
+              <section>
+                {winnerPhotos.length > 0 && (
+                  <div className="flex items-center gap-3 mb-6 pb-3 border-b border-white/15">
+                    <h2 className="font-heading font-black text-lg sm:text-2xl text-white tracking-widest uppercase">
+                      Event Moments
+                    </h2>
+                  </div>
+                )}
+                {/* 3D Flash Card Pure Photo Bento Grid with Fluid Clamp Sizing */}
+                <div
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-16"
+                  style={{
+                    gridAutoRows: "clamp(260px, 34vw, 340px)",
+                    gap: "clamp(1rem, 2.5vw, 2rem)",
+                  }}
+                >
+                  {galleryPhotos.map((item, index) => (
+                    <FlashCardPhoto
+                      key={item.id}
+                      item={item}
+                      index={index}
+                      onOpenLightbox={handleOpenLightbox}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
+          </>
         ) : (
           /* Coming Soon Section for 2026 */
           <motion.div
